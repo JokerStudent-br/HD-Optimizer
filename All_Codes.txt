@@ -1,0 +1,24 @@
+SysMain (Superfetch)
+Comandos
+sc stop SysMain
+sc config SysMain start= disabled
+
+Windows Search (Indexação)
+Comandos
+sc stop WSearch
+sc config WSearch start= disabled
+
+Telemetria (DiagTrack / dmwappushservice)
+Comandos
+sc stop DiagTrack
+sc delete DiagTrack
+sc stop dmwappushservice
+sc delete dmwappushservice
+
+Otimização de Entrega (Delivery Optimization)
+Comando
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DeliveryOptimization\Config" /v DODownloadMode /t REG_DWORD /d 0 /f
+
+Hibernação / Início Rápido
+Comando
+powercfg -h off
